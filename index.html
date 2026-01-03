@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Buah Barokah - Fresh & Healthy</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+      <span id="notification-text"
+        >Produk berhasil ditambahkan ke keranjang!</span
+      >
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+      <div class="loading-spinner"></div>
+      <p>Memuat...</p>
+    </div>
+
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo">
+        <i class="fas fa-apple-alt"></i>
+        TokoBuah<span>Barokah</span>
+      </a>
+
+      <div class="navbar-nav">
+        <a href="#home" class="nav-link active"
+          ><i class="fas fa-home"></i> Home</a
+        >
+        <a href="#about" class="nav-link"
+          ><i class="fas fa-info-circle"></i> Tentang Kami</a
+        >
+        <a href="#menu" class="nav-link"
+          ><i class="fas fa-utensils"></i> Menu</a
+        >
+        <a href="#products" class="nav-link"
+          ><i class="fas fa-star"></i> Produk Unggulan</a
+        >
+        <a href="#testimonials" class="nav-link"
+          ><i class="fas fa-comment"></i> Testimoni</a
+        >
+        <a href="#contact" class="nav-link"
+          ><i class="fas fa-phone"></i> Kontak</a
+        >
+      </div>
+
+      <div class="navbar-extra">
+        <div class="cart-counter" id="cart-count">0</div>
+        <a href="#" id="search-button" class="nav-icon"
+          ><i class="fas fa-search"></i
+        ></a>
+        <a href="#" id="shopping-cart-button" class="nav-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+        <a href="#" id="theme-toggle" class="nav-icon"
+          ><i class="fas fa-moon"></i
+        ></a>
+        <a href="#" id="hamburger-menu" class="nav-icon"
+          ><i class="fas fa-bars"></i
+        ></a>
+      </div>
+
+      <!-- Search Form start -->
+      <div class="search-form">
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Cari buah favorit Anda..."
+          autocomplete="off"
+        />
+        <button type="submit" class="search-btn">
+          <i class="fas fa-search"></i>
+        </button>
+        <div class="search-suggestions">
+          <!-- Suggestions will appear here -->
+        </div>
+      </div>
+      <!-- Search Form end -->
+
+      <!-- Shopping Cart start -->
+      <div class="shopping-cart">
+        <div class="cart-header">
+          <h3><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h3>
+          <span class="cart-total"
+            >Total: <span id="cart-total-price">IDR 0</span></span
+          >
+        </div>
+        <div class="cart-items" id="cart-items">
+          <!-- Cart items will be added here dynamically -->
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Keranjang belanja kosong</p>
+          </div>
+        </div>
+        <div class="cart-footer">
+          <button class="btn clear-cart">
+            <i class="fas fa-trash"></i> Kosongkan
+          </button>
+          <button class="btn checkout-btn">
+            <i class="fas fa-credit-card"></i> Checkout
+          </button>
+        </div>
+      </div>
+      <!-- Shopping Cart end -->
+    </nav>
+    <!-- Navbar end -->
+
+    <!-- Hero Section start -->
+    <section class="hero" id="home">
+      <div class="hero-slider">
+        <div class="slide active">
+          <div class="slide-content">
+            <h1 data-aos="fade-up" data-aos-delay="200">
+              Fresh From <span>Farm</span>
+            </h1>
+            <p data-aos="fade-up" data-aos-delay="400">
+              Buah segar langsung dari kebun, dipetik dengan cinta untuk
+              kesehatan Anda
+            </p>
+            <a
+              href="#menu"
+              class="btn hero-cta"
+              data-aos="fade-up"
+              data-aos-delay="600"
+              >Lihat Menu <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+          <div class="slide-image" data-aos="zoom-in" data-aos-delay="800">
+            <img src="img/hero1.jpg" alt="Fresh Fruits" />
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-content">
+            <h1>Organic <span>& Healthy</span></h1>
+            <p>100% organik, bebas pestisida, untuk hidup yang lebih sehat</p>
+            <a href="#products" class="btn hero-cta"
+              >Produk Organik <i class="fas fa-leaf"></i
+            ></a>
+          </div>
+          <div class="slide-image">
+            <img src="img/hero2.jpg" alt="Organic Fruits" />
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-content">
+            <h1>Best <span>Quality</span></h1>
+            <p>Kualitas terbaik dengan harga terjangkau, hanya untuk Anda</p>
+            <a href="#testimonials" class="btn hero-cta"
+              >Lihat Testimoni <i class="fas fa-star"></i
+            ></a>
+          </div>
+          <div class="slide-image">
+            <img src="img/hero3.jpg" alt="Quality Fruits" />
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button class="slider-next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat" data-aos="fade-up" data-aos-delay="200">
+          <i class="fas fa-users"></i>
+          <h3>5000+</h3>
+          <p>Pelanggan Setia</p>
+        </div>
+        <div class="stat" data-aos="fade-up" data-aos-delay="400">
+          <i class="fas fa-leaf"></i>
+          <h3>100%</h3>
+          <p>Organik</p>
+        </div>
+        <div class="stat" data-aos="fade-up" data-aos-delay="600">
+          <i class="fas fa-shipping-fast"></i>
+          <h3>24 Jam</h3>
+          <p>Pengiriman Cepat</p>
+        </div>
+        <div class="stat" data-aos="fade-up" data-aos-delay="800">
+          <i class="fas fa-award"></i>
+          <h3>50+</h3>
+          <p>Penghargaan</p>
+        </div>
+      </div>
+    </section>
+    <!-- Hero Section end -->
+
+    <!-- About Section start -->
+    <section id="about" class="about">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Tentang <span>Kami</span></h2>
+        <p>Menyediakan buah berkualitas sejak 2010</p>
+      </div>
+
+      <div class="about-content">
+        <div class="about-image" data-aos="fade-right">
+          <img src="img/about.jpg" alt="Tentang Kami" />
+          <div class="experience-badge">
+            <span>13+</span>
+            <p>Tahun Pengalaman</p>
+          </div>
+        </div>
+        <div class="about-text" data-aos="fade-left">
+          <h3>Kenapa Memilih Buah Segar dari Kami?</h3>
+          <div class="features">
+            <div class="feature">
+              <i class="fas fa-seedling"></i>
+              <div>
+                <h4>100% Organik</h4>
+                <p>Ditanam tanpa bahan kimia berbahaya</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-truck"></i>
+              <div>
+                <h4>Pengiriman Same Day</h4>
+                <p>Dikirim hari itu juga setelah pemesanan</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-medal"></i>
+              <div>
+                <h4>Kualitas Premium</h4>
+                <p>Buah pilihan grade A dari petani lokal</p>
+              </div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-hand-holding-heart"></i>
+              <div>
+                <h4>Dukungan Petani</h4>
+                <p>Mendukung petani lokal Indonesia</p>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn about-btn"
+            >Hubungi Kami <i class="fas fa-phone-alt"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+    <!-- About Section end -->
+
+    <!-- Menu Section start -->
+    <section id="menu" class="menu">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Menu <span>Buah</span></h2>
+        <p>Pilih dari berbagai jenis buah segar kami</p>
+      </div>
+
+      <div class="menu-filters" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="tropical">Tropis</button>
+        <button class="filter-btn" data-filter="seasonal">Musiman</button>
+        <button class="filter-btn" data-filter="import">Impor</button>
+        <button class="filter-btn" data-filter="organic">Organik</button>
+      </div>
+
+      <div class="menu-grid" id="menu-container">
+        <!-- Menu items will be loaded dynamically -->
+      </div>
+
+      <div class="menu-cta" data-aos="fade-up">
+        <p>Ingin melihat lebih banyak pilihan?</p>
+        <a href="#products" class="btn btn-outline"
+          >Lihat Semua Produk <i class="fas fa-arrow-right"></i
+        ></a>
+      </div>
+    </section>
+    <!-- Menu Section end -->
+
+    <!-- Products Section start -->
+    <section class="products" id="products">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Produk <span>Unggulan</span></h2>
+        <p>Produk terbaik dengan harga spesial untuk Anda</p>
+      </div>
+
+      <div class="products-grid" id="products-container">
+        <!-- Products will be loaded dynamically -->
+      </div>
+
+      <div class="special-offer" data-aos="fade-up">
+        <div class="offer-content">
+          <h3><i class="fas fa-fire"></i> PROMO SPESIAL HARI INI!</h3>
+          <p>Diskon 30% untuk pembelian di atas IDR 100K</p>
+          <div class="countdown" id="countdown">
+            <div class="time-box">
+              <span id="hours">00</span>
+              <small>Jam</small>
+            </div>
+            <div class="time-box">
+              <span id="minutes">00</span>
+              <small>Menit</small>
+            </div>
+            <div class="time-box">
+              <span id="seconds">00</span>
+              <small>Detik</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Products Section end -->
+
+    <!-- Testimonials Section start -->
+    <section id="testimonials" class="testimonials">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Apa Kata <span>Pelanggan</span></h2>
+        <p>Testimoni dari pelanggan setia kami</p>
+      </div>
+
+      <div class="testimonial-slider" data-aos="fade-up">
+        <div class="testimonial active">
+          <div class="testimonial-content">
+            <i class="fas fa-quote-left"></i>
+            <p>
+              "Buah dari Toko Barokah selalu segar dan manis. Sudah jadi
+              langganan 2 tahun!"
+            </p>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+          <div class="testimonial-author">
+            <img src="img/testimonial1.jpg" alt="Customer" />
+            <div>
+              <h4>Budi Santoso</h4>
+              <p>Pelanggan Setia</p>
+            </div>
+          </div>
+        </div>
+        <!-- More testimonials -->
+      </div>
+    </section>
+    <!-- Testimonials Section end -->
+
+    <!-- Contact Section start -->
+    <section id="contact" class="contact">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Hubungi <span>Kami</span></h2>
+        <p>Kami siap melayani kebutuhan buah Anda</p>
+      </div>
+
+      <div class="contact-container">
+        <div class="contact-info" data-aos="fade-right">
+          <div class="info-box">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h3>Alamat</h3>
+              <p>Jl. Buah Segar No. 123, Bandung</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h3>Telepon</h3>
+              <p>+62 812 3456 7890</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h3>Email</h3>
+              <p>info@tokobuahbarokah.com</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h3>Jam Operasional</h3>
+              <p>Senin - Minggu: 08:00 - 20:00 WIB</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" data-aos="fade-left">
+          <div class="form-group">
+            <input type="text" placeholder="Nama Lengkap" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Nomor Telepon" required />
+          </div>
+          <div class="form-group">
+            <select required>
+              <option value="" disabled selected>Jenis Pesanan</option>
+              <option>Katering Buah</option>
+              <option>Buah Potong</option>
+              <option>Buah Utuh</option>
+              <option>Paket Hadiah</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Pesan Anda" rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn submit-btn">
+            <span class="btn-text">Kirim Pesan</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+    <!-- Contact Section end -->
+
+    <!-- Footer start -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Toko Buah Barokah</h3>
+          <p>
+            Menyediakan buah segar berkualitas sejak 2010 dengan komitmen
+            memberikan yang terbaik untuk kesehatan keluarga Indonesia.
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Link Cepat</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+          <a href="#menu"><i class="fas fa-chevron-right"></i> Menu</a>
+          <a href="#products"><i class="fas fa-chevron-right"></i> Produk</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i> Tentang Kami</a>
+        </div>
+
+        <div class="footer-section">
+          <h3>Pembayaran</h3>
+          <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-paypal"></i>
+            <img src="img/gopay.png" alt="Gopay" />
+            <img src="img/ovo.png" alt="OVO" />
+          </div>
+          <h3>Newsletter</h3>
+          <div class="newsletter">
+            <input type="email" placeholder="Email Anda" />
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2023 Toko Buah Barokah. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+
+      <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+      </button>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- My Javascript -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
